@@ -1,0 +1,37 @@
+name: Feedback / run report
+description: You used the skill for real prep — what worked, what didn't
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please anonymise: no employer names, no resume content, no
+        internal details. Fictionalise anything identifying.
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode / band it picked
+      options:
+        - Revise / FAQ (≤6 effective hours)
+        - FAQ-heavy crash (6–12h)
+        - Compressed roadmap (12–25h)
+        - Artefact roadmap (25–50h)
+        - Extended roadmap (50h+)
+        - Wrong mode — explain below
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked
+      description: What in the output was genuinely useful?
+  - type: textarea
+    id: correction
+    attributes:
+      label: What needed correction
+      description: Quote the output line and say what was wrong (wrong band, invented evidence, unlabelled claim, plan didn't fit the hours…).
+  - type: textarea
+    id: agent
+    attributes:
+      label: Agent / environment
+      description: Which agent ran the skill (e.g. Claude Code), and did references/ load correctly?

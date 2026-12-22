@@ -1,5 +1,8 @@
 ---
 name: interview-roadmap
+license: MIT
+metadata:
+  version: "0.1.0"
 description: Build a time-boxed, company-specific interview-prep plan from a job description, resume, target company, and precise time available (days x hours/day, or total hours under 2 days). Infers domain, role family, seniority, and transition type from the resume and JD. Effective prep hours select the mode - revise/FAQ with awareness cards for gaps at low hours (no fake depth), roadmap with artefacts or courses only as hours allow. Use when preparing for a job interview, revising the night before, or planning interview prep.
 ---
 
@@ -11,13 +14,11 @@ General-purpose: the skill infers the domain, role family, seniority, and
 transition type from the resume + JD and adapts its analysis accordingly —
 it is not built for any one niche or career move.
 
-Generic "JD in, prep plan out" tools are flooded. This skill's edge is
-three things they get wrong: **time-awareness** (prep is sized by
-*effective hours*, not calendar days — 2 days at 8 hrs/day and 2 weeks
-at 30 min/day are different products), **company-pattern depth**
-(every claim about a loop is sourced, inferred, or labelled unknown),
-and **evidence grading** (resume claims graded strong/partial/gap against
-JD lines, cited, never inflated).
+Its edge is three things generic prep tools get wrong:
+**time-awareness** (sized by *effective hours*, not calendar days),
+**company-pattern depth** (every loop claim sourced, inferred, or
+labelled unknown), and **evidence grading** (strong/partial/gap
+against JD lines, cited, never inflated).
 
 Two modes, selected by **effective prep hours** (see Inputs):
 
@@ -243,133 +244,51 @@ roadmap would add.
 
 #### Roadmap mode variants
 
-Pick the variant by effective-hours band; state the assumed effective
-hours and the calculation up front. Every variant's time-boxed blocks
-must sum to ≤ effective hours (leave ~10–15% as unallocated buffer —
-plans that sum to exactly 100% break on first contact). Show the sum.
+Pick the variant from the canonical band table in Inputs; state the
+assumed effective hours and calculation up front. Time-boxed blocks
+must sum to ≤ effective hours, leaving ~10–15% unallocated buffer;
+show the sum. Per band, in addition to the table:
 
-- **6–12h (FAQ-heavy crash):** Revise/FAQ mode output (below) —
-  including awareness cards for all significant gaps — plus one mock
-  or round-format rehearsal if a partner/recording is feasible. Do
-  **not** spend the hours trying to properly close one gap: at this
-  budget that buys shallow depth on one topic and silence on the
-  rest. At most one micro-task (≤1h), and only if it directly
-  produces an awareness talking point (e.g. running a tool once so
-  the candidate can describe its output honestly). No courses, no
-  artefacts beyond that.
-- **12–25h (compressed roadmap):** Story bank + company brief (~3h),
-  top 2–3 gap topics in depth with drills (~6–10h), FAQ deck built
-  alongside (~3h), two mocks/rehearsals (~3h), small hands-on artefact
-  only if the loop has a work sample (~3h), public-trail tidy if the
-  company values it (~1h). Spread across the calendar for repetition;
-  final ~12h revision-only.
-- **25–50h (artefact roadmap):** First ~60% of hours close knowledge
-  gaps with a build project or equivalent artefact that produces
-  evidence, not just notes. Remaining ~40%: rehearsal — mocks per
-  round type, story polish, work-sample/case dry run under time
-  pressure, spaced FAQ review.
-- **50h+ (extended roadmap):** Courses allowed *only here*, and only
-  where they close a named gap faster than building/practising. Still
-  artefact-first: every course pairs with something produced. Weekly
-  themes, spaced FAQ review, escalating mocks. If the calendar is
-  under 2 days this band does not apply (see calendar cap) — high
-  hours in a tiny window buy rehearsal, not courses.
+- **6–12h:** FAQ-mode output (below) plus one mock/rehearsal if
+  feasible. Do not spend the hours properly closing one gap — shallow
+  depth on one topic, silence on the rest.
+- **12–25h:** story bank + company brief (~3h), top 2–3 gap topics in
+  depth with drills (~6–10h), FAQ deck built alongside (~3h), two
+  mocks (~3h), small artefact only if the loop has a work sample
+  (~3h), public-trail tidy if valued (~1h).
+- **25–50h:** first ~60% of hours close gaps via a build project or
+  artefact producing evidence, not just notes; remaining ~40%
+  rehearsal — mocks per round type, story polish, work-sample/case
+  dry run under time pressure, spaced FAQ review.
+- **50h+:** courses only here, only where they beat building, always
+  paired with something produced. Weekly themes, escalating mocks.
+  Under-2-day calendar cap still applies: high hours in a tiny window
+  buy rehearsal, not courses.
 
 Every plan item names: topic, why (JD line / company pattern / frame),
 concrete activity, time box in hours, and done-when check. Vague items
-("study the domain") are banned; write the drill. End the plan with a
-fit check: blocks listed with hours, total vs effective hours, buffer
-remaining, and an explicit "not covering" list.
+("study the domain") are banned; write the drill. End with a fit
+check: blocks with hours, total vs effective hours, buffer remaining,
+explicit "not covering" list.
 
 #### Revise / FAQ mode (≤6 effective hours, 6–12h crash core, or user-selected)
 
 Premise: **nothing new gets learned in a few hours; only existing
 knowledge gets made retrievable under pressure.** No courses, no new
-artefacts, no new topics — and no spending scarce hours trying to
-properly close one gap. If a must-have is a genuine gap, the mode
-produces an **awareness card** for it (below), not a crash course:
-the candidate shows they know what the thing is, why it matters
-here, and how they'd approach it, bridged honestly to adjacent real
-experience. Awareness and judgment, demonstrated — depth never
-faked.
+artefacts, and no spending scarce hours trying to properly close one
+gap — significant gaps get **awareness cards** instead (what it is,
+why it matters here, vocabulary/trade-offs, honest bridge to adjacent
+real experience, what NOT to claim), ordered by benefit of showing
+awareness. Output: must-revise list → rapid-fire FAQ deck with a
+labelled awareness-card section → story bank refresh → company cheat
+sheet → "do not touch" drop list → run order ending with logistics
+and a stop time.
 
-Output, in this order:
-
-1. **Must-revise list** — topics ranked by payoff (must-have × gap/
-   partial × company-tests-it), each with a one-line "revise this, in
-   this way, for N minutes". Cut ruthlessly to what fits the hours
-   actually available.
-2. **Rapid-fire FAQ deck** — grouped by topic, highest payoff first.
-   Each card: the question (labelled *predicted* or *sourced* with
-   citation), a **3–5 line model answer skeleton grounded in the
-   candidate's actual resume evidence** (structure + their real
-   example/metric, not a script to memorise), and the likely follow-up
-   probe with a one-line handling.
-3. **Awareness cards** — a distinct, labelled section of the deck,
-   one per significant gap, ordered by benefit-of-showing-awareness
-   (step 4): must-have weight × likelihood the company tests it × how
-   cheaply awareness can be shown. Count scales with effective
-   hours: **top 3–5 gaps at ≤6h** (top ~3 at ≤3h), all significant
-   gaps at 6–12h. Each card starts from a basic question an
-   interviewer would actually ask on that gap topic (labelled
-   *predicted* or *sourced*) and gives:
-   a. **What it is** — 2–3 lines, plain language, no jargon dump.
-   b. **Why it matters for this role/company** — tied to a JD line or
-      the company's pattern, not generic importance.
-   c. **Key vocabulary and trade-offs to name** — the handful of
-      terms/choices that signal real awareness (and the one trade-off
-      worth volunteering).
-   d. **Honest bridge** to adjacent real experience, in the
-      candidate's voice: "I haven't done X in production; closest
-      I've done is Y; if I were starting, I'd…" — Y must be real
-      resume evidence.
-   e. **What NOT to claim** — the specific overclaims to avoid on
-      this topic (tools not used, scale not seen, depth not had).
-   The goal is a candidate who can hold a basic conversation and
-   show judgment about the gap — not one performing expertise they
-   don't have. If a gap is too deep for even basic awareness to be
-   credible, the card says so and gives pure honest framing instead.
-4. **Story bank refresh** — the 3–5 STAR stories most likely to be
-   needed, each compressed to situation/action/result + the follow-up
-   traps, mapped to must-haves and company values.
-5. **Company-pattern cheat sheet** — loop stages, what each round
-   tests, AI-use policy, values screened, product one-liners, and
-   3–5 questions to ask them. Sourced/inferred/unknown labels kept.
-6. **"Do not touch" drop list** — explicitly named topics, courses, and
-   rabbit holes to ignore in this window, with one line on why dropping
-   each is safe (not tested, low payoff, can't be learned in time).
-7. **Run order** — how to spend the actual hours (see variants), ending
-   with logistics and a stop time. Sleep is part of the plan.
-
-Variants, scaled by effective hours (deck size ≈ 2–3 cards per
-revision hour, capped by payoff — a bigger deck than the hours can
-cover twice is a liability, not an asset):
-
-- **≤3h (same-day):** Must-revise top 3 only; FAQ deck ~10–15 cards
-  including awareness cards for the top ~3 gaps; story refresh;
-  cheat-sheet skim; logistics. One pass, out loud, then stop. No
-  mocks unless a partner is ready.
-- **3–6h:** Must-revise list + FAQ deck ~15–20 cards including
-  awareness cards for the top 3–5 gaps, pass 1 (read, mark shaky).
-  Stories out loud, timed. Pass 2 on shaky cards only. Cheat sheet,
-  questions to ask, drop-list review, logistics, stop time. If
-  spread over 2 days, pass 2 goes on day 2 (spacing); if crammed in
-  one evening, insert a break between passes.
-- **6–12h (FAQ-heavy crash):** Fuller deck ~25–40 cards including
-  awareness cards for all significant gaps, spaced repetition across
-  the window, second story pass, one round-format rehearsal
-  (work-sample brief skim / system-design talk-through / case
-  structure — format, not new content). No gap-closing task; at most
-  one micro-task (≤1h) only if it directly produces an awareness
-  talking point. Nothing new in the final ~12h before the interview,
-  whatever the calendar shape.
-
-Deck discipline: every answer skeleton must trace to resume evidence,
-an awareness card's honest bridge, or be labelled honest-gap framing.
-Awareness cards are labelled as awareness, never experience — the
-bridge sentence and the what-NOT-to-claim line are mandatory, not
-optional colour. If the candidate can't say it in their own words
-after one read, the skeleton is too scripted — simplify it.
+**Before generating this mode, read `references/faq-mode.md`** — it
+holds the full output spec, the awareness-card template, the
+hour-scaled variants (≤3h / 3–6h / 6–12h, deck ≈ 2–3 cards per
+revision hour), and deck discipline. It is kept out of this file so
+roadmap-mode runs don't pay its token cost.
 
 ### 6. Output format
 

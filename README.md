@@ -4,21 +4,34 @@
 
 **An agent skill that turns a job description + your resume + a target company + the time you actually have into a prioritised, time-boxed interview-prep plan.**
 
-> **Sample awareness card** (fictional candidate; gap: evals; 4-hour prep window, so no attempt to "close" the gap — just demonstrate awareness honestly):
->
-> *Predicted question:* "How would you know this agent got worse after a prompt change?"
->
-> - **What it is:** offline evals run a fixed set of representative cases through a grader to catch regressions before release.
-> - **Why it matters here:** the JD owns agent quality.
-> - **Name:** golden set, exact-match vs model-graded, regression gate, offline-vs-online trade-off.
-> - **Honest bridge:** "I haven't run evals in production; closest is tracking resolution rate and thumbs-down clusters on a support chatbot — I'd formalise that into a golden set first."
-> - **Not to claim:** any eval framework in production.
+![Illustrative sample output: 4 effective hours selects revise/FAQ mode, with an awareness card for the evals gap](assets/demo.svg)
 
-Generic "paste a JD, get a prep plan" tools are everywhere, and this skill doesn't pretend the basic idea is new. It differs in three ways:
+*Illustrative sample output with a fictional candidate — see the complete examples below.*
 
-1. **Time changes the product — measured in effective hours, not calendar days.** It asks how many days you have *and* how many hours a day you can give (under 2 days, it just asks total hours). 2 days at 8 hrs/day and 2 weeks at 30 min/day are different products, and the plan is sized accordingly (see mode bands below). Every plan's time-boxed blocks sum to ≤ your effective hours, with buffer.
-2. **Company patterns need receipts.** Every claim about a company's interview loop is labelled *sourced* (with a link), *inferred*, or *unknown*. Predicted questions are labelled predicted — never dressed up as real previously-asked questions. No scraping gated question banks.
-3. **Gaps are handled honestly.** Resume evidence is graded strong/partial/gap against each JD requirement, cited line by line. In a short window, a gap becomes an **awareness card** (above): demonstrate awareness and judgment, bridged honestly to adjacent experience, with explicit what-not-to-claim lines. Never a fabricated story, never fake depth.
+**See it in action:** [4-hour revise/FAQ mode, complete output](examples/example-faq-mode-4h.md) · [28-effective-hour artefact roadmap, complete output](examples/example-roadmap-28h.md)
+
+## Install
+
+```bash
+npx skills add shivam172/interview-roadmap --skill interview-roadmap -a claude-code
+```
+
+Or by hand — clone and copy the folder into your agent's skills directory:
+
+```bash
+git clone https://github.com/shivam172/interview-roadmap.git
+mkdir -p ~/.claude/skills
+cp -R interview-roadmap ~/.claude/skills/interview-roadmap
+```
+
+Built and tested with Claude Code. It follows the open Agent Skills `SKILL.md` format, so other agents that read that format should be able to run it — untested, reports welcome. Read `SKILL.md` before installing, as you should with any skill.
+
+## Why it's different
+
+1. **Time changes the product — measured in effective hours, not calendar days.** It asks how many days you have *and* how many hours a day you can give (under 2 days, it just asks total hours). 2 days at 8 hrs/day and 2 weeks at 30 min/day are different products, and the plan is sized accordingly. Every plan's time-boxed blocks sum to ≤ your effective hours, with buffer.
+2. **Short windows get revision, not fake depth.** At ≤12 effective hours it switches to revise/FAQ mode: a rapid-fire FAQ deck plus **awareness cards** for your gaps — what the thing is, why it matters here, vocabulary and trade-offs, an honest bridge from your adjacent experience, and what not to claim. Interviewers forgive a gap; they don't forgive bluffing.
+3. **Company patterns need receipts.** Every claim about a company's interview loop is labelled *sourced* (with a link), *inferred*, or *unknown*. Predicted questions are labelled predicted — never dressed up as real previously-asked questions. No scraping gated question banks.
+4. **Evidence is graded, never inflated.** Resume evidence is graded strong/partial/gap against each JD requirement, cited line by line. A gap becomes a prep topic or an honest reframe — never a fabricated story.
 
 It is general-purpose: it **infers the domain, role family, seniority, and transition type** (same-role switch, domain pivot, level-up, function pivot, career change) from your resume and the JD, states that inference with its evidence and confidence, and adapts the analysis, topic taxonomy, and company research to match. No niche, no preset topic list.
 
@@ -50,29 +63,7 @@ It also scans the JD for AI-check traps and surfaces the company's published AI-
 
 **Revise/FAQ mode (≤6 effective hours; FAQ-heavy crash 6–12h; or on request):** must-revise list → rapid-fire FAQ deck sized to your hours (question, 3–5 line answer skeleton from your real evidence, follow-up probe) with a labelled awareness-card section for the top gaps → story refresh → company cheat sheet → do-not-touch list → run order summing to ≤ the hours you actually have.
 
-Full sample with a fictional candidate and company, showing the inference step and both modes: [`examples/example-roadmap.md`](examples/example-roadmap.md)
-
-## Install
-
-With the [`skills` CLI](https://github.com/vercel-labs/skills) (Node.js 22.20+):
-
-```bash
-# Claude Code, this project
-npx skills add shivam172/interview-roadmap --skill interview-roadmap -a claude-code
-
-# Claude Code, all projects
-npx skills add shivam172/interview-roadmap --skill interview-roadmap -a claude-code -g
-```
-
-Or by hand — clone and copy the folder into your agent's skills directory:
-
-```bash
-git clone https://github.com/shivam172/interview-roadmap.git
-mkdir -p ~/.claude/skills
-cp -R interview-roadmap ~/.claude/skills/interview-roadmap
-```
-
-Works with Claude Code and any agent that reads the open Agent Skills `SKILL.md` format. Read `SKILL.md` before installing, as you should with any skill.
+Complete fictional examples: [4-hour FAQ mode](examples/example-faq-mode-4h.md), [28-hour artefact roadmap](examples/example-roadmap-28h.md), and a [shorter excerpted tour](examples/example-roadmap.md) showing the inference step at 17.5 effective hours.
 
 ## Usage
 
@@ -83,13 +74,20 @@ Or, the night before:
 
 > Use the interview-roadmap skill in revise/FAQ mode. Interview is tomorrow, I have about 4 hours tonight.
 
+## How it was tested
+
+- Built against a real role and JD (kept private): a senior frontend → AI-product role where the JD's must-haves included a skill the resume had no evidence for. The gap table caught it; that exposure is what the awareness-card format was designed around.
+- Bands exercised in testing: a ~2-week roadmap run and a 2-day FAQ-mode run on the same inputs, checking that mode, deck size, and plan sums followed effective hours.
+- Three design changes came directly from review of those runs: inference-first instead of a fixed niche, effective hours instead of calendar days, and awareness cards instead of trying to close one gap in a short window.
+- [`evals/`](evals/README.md) holds five checkable fixture cases for the properties above — run them against your agent and report what breaks.
+
 ## Privacy
 
-Plans built from a real resume are private documents — keep them out of public repos. The bundled example uses a fictional candidate and company.
+Plans built from a real resume are private documents — keep them out of public repos. The bundled examples and eval fixtures use fictional candidates and companies.
 
 ## Status
 
-Prototype, tested against a real role. Feedback and issues welcome.
+v0.1.0, prototype. Feedback and run reports welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Changelog in [CHANGELOG.md](CHANGELOG.md).
 
 ## Author
 
