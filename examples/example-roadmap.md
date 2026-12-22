@@ -1,4 +1,11 @@
-# Example output (fictional candidate, fictionalised company)
+# Example output, excerpted (fictional candidate, fictionalised company)
+
+> For complete, unexcerpted outputs see
+> [`example-faq-mode-4h.md`](example-faq-mode-4h.md) (4 effective
+> hours, revise/FAQ mode) and
+> [`example-roadmap-28h.md`](example-roadmap-28h.md) (14 days × 2h =
+> 28 effective hours, artefact roadmap). This file is the shorter
+> tour of the format at 17.5 effective hours.
 
 > Everything below is invented to show the format: "Priya", a frontend
 > engineer with 5 years of React experience, targeting "Northwind AI",

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="Illustrative sample output of the interview-roadmap skill">
+  <rect width="1200" height="675" rx="24" fill="#0d1117"/>
+  <rect width="1200" height="56" rx="24" fill="#161b22"/>
+  <rect y="32" width="1200" height="24" fill="#161b22"/>
+  <circle cx="36" cy="28" r="8" fill="#f85149"/>
+  <circle cx="64" cy="28" r="8" fill="#d29922"/>
+  <circle cx="92" cy="28" r="8" fill="#3fb950"/>
+  <text x="600" y="36" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="19" fill="#8b949e" text-anchor="middle">interview-roadmap — illustrative sample output (fictional candidate)</text>
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="23">
+    <text x="48" y="112" fill="#58a6ff">&gt; JD + resume + Northwind AI · interview tomorrow · 4 hours tonight</text>
+    <text x="48" y="162" fill="#e6edf3">Inferred frame: frontend → AI-product frontend · function pivot + level-up</text>
+    <text x="48" y="204" fill="#e6edf3">Effective hours: 4 → revise/FAQ mode. Awareness, not fake depth.</text>
+    <text x="48" y="262" fill="#3fb950">Gap table</text>
+    <text x="48" y="302" fill="#e6edf3">  React/TypeScript ............ Strong</text>
+    <text x="48" y="340" fill="#e6edf3">  Shipped LLM features ........ Partial</text>
+    <text x="48" y="378" fill="#d29922">  Evals / agent quality ....... Gap → awareness card</text>
+    <text x="48" y="436" fill="#3fb950">Awareness card — "How would you know this agent got worse?"</text>
+    <text x="48" y="476" fill="#e6edf3">  Name: golden set · exact-match vs model-graded · regression gate</text>
+    <text x="48" y="514" fill="#e6edf3">  Honest bridge: "I haven't run evals in production; closest is…"</text>
+    <text x="48" y="552" fill="#f85149">  Not to claim: any eval framework in production.</text>
+    <text x="48" y="610" fill="#8b949e">Run order sums to 3.5h + buffer → stop by 10pm. Sleep is part of the plan.</text>
+  </g>
+</svg>
