@@ -1,0 +1,5 @@
+name: interview_roadmap
+title: Interview Roadmap
+description: Build a time-boxed, company-specific interview-prep plan from a job description, resume, target company and precise time available (days x hours/day, or total hours under 2 days). Infers domain, role family, seniority and transition type; effective prep hours select the mode - revise/FAQ with awareness cards for gaps at low hours (no fake depth), roadmap with artefacts/courses only as hours allow.
+category: Work and knowledge
+include_in_prompt: false
